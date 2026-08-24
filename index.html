@@ -43,6 +43,17 @@
         Solicitar impresión
     </a>
 
+    <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="main-nav"
+    >
+        <span></span>
+        <span></span>
+    </button>
+
 </header>
 
     <main>
@@ -138,7 +149,7 @@
 
         <section id="servicios" class="section services">
 
-    <div class="section-heading">
+    <div class="section-heading reveal">
         <p class="eyebrow">NUESTROS SERVICIOS</p>
 
         <h2>
@@ -156,7 +167,7 @@
 
     <div class="service-grid">
 
-        <article class="service-card">
+        <article class="service-card reveal">
 
             <div class="service-top">
                 <span class="service-number">01</span>
@@ -164,7 +175,13 @@
             </div>
 
             <div class="service-icon">
-                ◇
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M18 10h28v14H18z"/>
+                    <path d="M24 24v8l8 8 8-8v-8"/>
+                    <path d="M32 40v8"/>
+                    <path d="M18 52h28"/>
+                    <path d="M22 48h20"/>
+                </svg>
             </div>
 
             <h3>Impresión 3D</h3>
@@ -177,7 +194,7 @@
         </article>
 
 
-        <article class="service-card">
+        <article class="service-card reveal">
 
             <div class="service-top">
                 <span class="service-number">02</span>
@@ -185,7 +202,12 @@
             </div>
 
             <div class="service-icon">
-                ⬡
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M32 8l18 10v20L32 48 14 38V18z"/>
+                    <path d="M14 18l18 10 18-10"/>
+                    <path d="M32 28v20"/>
+                    <path d="M8 52h48"/>
+                </svg>
             </div>
 
             <h3>Prototipado</h3>
@@ -198,7 +220,7 @@
         </article>
 
 
-        <article class="service-card">
+        <article class="service-card reveal">
 
             <div class="service-top">
                 <span class="service-number">03</span>
@@ -206,7 +228,20 @@
             </div>
 
             <div class="service-icon">
-                ✦
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="18" cy="18" r="4"/>
+                    <circle cx="46" cy="18" r="4"/>
+                    <circle cx="18" cy="46" r="4"/>
+                    <circle cx="46" cy="46" r="4"/>
+
+                    <path d="M22 18h20"/>
+                    <path d="M18 22v20"/>
+                    <path d="M46 22v20"/>
+                    <path d="M22 46h20"/>
+
+                    <path d="M26 26l12 12"/>
+                    <path d="M38 26L26 38"/>
+                </svg>
             </div>
 
             <h3>Diseño 3D</h3>
@@ -219,7 +254,7 @@
         </article>
 
 
-        <article class="service-card">
+        <article class="service-card reveal">
 
             <div class="service-top">
                 <span class="service-number">04</span>
@@ -227,7 +262,21 @@
             </div>
 
             <div class="service-icon">
-                ⬢
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="10"/>
+
+                    <path d="M32 8v8"/>
+                    <path d="M32 48v8"/>
+                    <path d="M8 32h8"/>
+                    <path d="M48 32h8"/>
+
+                    <path d="M15 15l6 6"/>
+                    <path d="M43 43l6 6"/>
+                    <path d="M49 15l-6 6"/>
+                    <path d="M21 43l-6 6"/>
+
+                    <circle cx="32" cy="32" r="3"/>
+                </svg>
             </div>
 
             <h3>Piezas funcionales</h3>
@@ -243,7 +292,7 @@
 
 <section id="materiales" class="section materials">
 
-    <div class="materials-header">
+    <div class="materials-header reveal">
 
         <div>
             <p class="eyebrow">MATERIALES</p>
@@ -266,10 +315,25 @@
 
     <div class="materials-grid">
 
-        <article class="material-card">
+        <article class="material-card reveal">
             <div class="material-top">
                 <span class="material-code">PLA</span>
-                <span class="material-dot"></span>
+
+                <div class="material-icon">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                        <!-- Carrete -->
+                        <circle cx="28" cy="32" r="18"/>
+                        <circle cx="28" cy="32" r="7"/>
+
+                        <!-- Detalles del carrete -->
+                        <path d="M16 19c8 5 16 5 24 0"/>
+                        <path d="M16 45c8-5 16-5 24 0"/>
+
+                        <!-- Filamento saliendo -->
+                        <path d="M46 32c7 0 10 3 10 8"/>
+                        <path d="M56 40v7"/>
+                    </svg>
+                </div>
             </div>
 
             <h3>PLA</h3>
@@ -287,10 +351,16 @@
         </article>
 
 
-        <article class="material-card">
+        <article class="material-card reveal">
             <div class="material-top">
                 <span class="material-code">PETG</span>
-                <span class="material-dot"></span>
+
+                <div class="material-icon">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M32 8l18 7v14c0 12-7 22-18 27-11-5-18-15-18-27V15z"/>
+                        <path d="M24 31l6 6 11-13"/>
+                    </svg>
+                </div>
             </div>
 
             <h3>PETG</h3>
@@ -308,10 +378,18 @@
         </article>
 
 
-        <article class="material-card">
+        <article class="material-card reveal">
             <div class="material-top">
                 <span class="material-code">ABS</span>
-                <span class="material-dot"></span>
+
+                <div class="material-icon">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M28 14a4 4 0 0 1 8 0v24a10 10 0 1 1-8 0z"/>
+                        <path d="M32 22v22"/>
+                        <path d="M42 18h8"/>
+                        <path d="M42 26h6"/>
+                    </svg>
+                </div>
             </div>
 
             <h3>ABS</h3>
@@ -329,10 +407,20 @@
         </article>
 
 
-        <article class="material-card">
+        <article class="material-card reveal">
             <div class="material-top">
                 <span class="material-code">CF</span>
-                <span class="material-dot"></span>
+
+                <div class="material-icon">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M12 18l40 28"/>
+                        <path d="M12 30l30 22"/>
+                        <path d="M22 12l30 22"/>
+                        <path d="M52 18L12 46"/>
+                        <path d="M52 30L22 52"/>
+                        <path d="M42 12L12 34"/>
+                    </svg>
+                </div>
             </div>
 
             <h3>Fibra de carbono</h3>
@@ -350,10 +438,23 @@
         </article>
 
 
-        <article class="material-card">
+        <article class="material-card reveal">
             <div class="material-top">
                 <span class="material-code">ASA</span>
-                <span class="material-dot"></span>
+
+                <div class="material-icon">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                        <circle cx="32" cy="32" r="10"/>
+                        <path d="M32 8v8"/>
+                        <path d="M32 48v8"/>
+                        <path d="M8 32h8"/>
+                        <path d="M48 32h8"/>
+                        <path d="M15 15l6 6"/>
+                        <path d="M43 43l6 6"/>
+                        <path d="M49 15l-6 6"/>
+                        <path d="M21 43l-6 6"/>
+                    </svg>
+                </div>
             </div>
 
             <h3>ASA</h3>
@@ -371,10 +472,22 @@
         </article>
 
 
-        <article class="material-card">
+        <article class="material-card reveal">
             <div class="material-top">
                 <span class="material-code">TPU</span>
-                <span class="material-dot"></span>
+
+                <div class="material-icon">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                        <!-- Pieza flexible -->
+                        <path d="M12 22h13c8 0 10 7 14 14s8 10 13 6"/>
+
+                        <path d="M12 42h13c8 0 10-7 14-14s8-10 13-6"/>
+
+                        <!-- Extremos -->
+                        <path d="M12 18v28"/>
+                        <path d="M52 18v28"/>
+                    </svg>
+                </div>
             </div>
 
             <h3>TPU</h3>
@@ -397,7 +510,7 @@
 
         <section id="proyectos" class="section projects">
 
-    <div class="projects-header">
+    <div class="projects-header reveal">
 
         <div>
             <p class="eyebrow">PROYECTOS</p>
@@ -420,7 +533,7 @@
 
     <div class="projects-grid">
 
-        <article class="project-card">
+        <article class="project-card reveal">
 
     <div class="project-image">
 
@@ -457,7 +570,7 @@
 </article>
 
 
-        <article class="project-card">
+        <article class="project-card reveal">
 
             <div class="project-image">
                 <span>PRÓXIMAMENTE</span>
@@ -479,7 +592,7 @@
         </article>
 
 
-        <article class="project-card">
+        <article class="project-card reveal">
 
             <div class="project-image">
                 <span>PRÓXIMAMENTE</span>
@@ -501,7 +614,7 @@
         </article>
 
 
-        <article class="project-card">
+        <article class="project-card reveal">
 
             <div class="project-image">
                 <span>PRÓXIMAMENTE</span>
@@ -528,7 +641,7 @@
 
         <section id="como-funciona" class="section process">
 
-    <div class="section-heading process-heading">
+    <div class="section-heading process-heading reveal">
         <p class="eyebrow">¿CÓMO FUNCIONA?</p>
 
         <h2>
@@ -554,7 +667,17 @@
             <div class="process-line"></div>
 
             <div class="process-icon">
-                ↗
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+
+                    <!-- Mensaje -->
+                    <path d="M10 14h44v30H27l-11 8v-8h-6z"/>
+
+                    <!-- Archivo -->
+                    <path d="M26 22h12"/>
+                    <path d="M26 29h18"/>
+                    <path d="M26 36h10"/>
+
+                </svg>
             </div>
 
             <h3>Envíanos tu idea</h3>
@@ -576,7 +699,18 @@
             <div class="process-line"></div>
 
             <div class="process-icon">
-                ◇
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+
+                    <!-- Cubo 3D -->
+                    <path d="M27 12l18 10v20L27 52 9 42V22z"/>
+                    <path d="M9 22l18 10 18-10"/>
+                    <path d="M27 32v20"/>
+
+                    <!-- Lupa -->
+                    <circle cx="45" cy="42" r="8"/>
+                    <path d="M51 48l7 7"/>
+
+                </svg>
             </div>
 
             <h3>Revisamos tu proyecto</h3>
@@ -596,7 +730,26 @@
             </div>
 
             <div class="process-icon">
-                ⬡
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+
+                    <!-- Cabezal -->
+                    <path d="M19 10h26v13H19z"/>
+
+                    <!-- Nozzle -->
+                    <path d="M25 23h14l-4 8h-6z"/>
+
+                    <!-- Filamento -->
+                    <path d="M32 31v5"/>
+
+                    <!-- Pieza impresa -->
+                    <path d="M22 48h20"/>
+                    <path d="M25 42h14"/>
+                    <path d="M28 36h8"/>
+
+                    <!-- Cama -->
+                    <path d="M15 54h34"/>
+
+                </svg>
             </div>
 
             <h3>Fabricamos tu pieza</h3>
@@ -632,7 +785,7 @@
 
         <section id="sobre-xtrude" class="section about">
 
-    <div class="about-content">
+    <div class="about-content reveal">
 
         <p class="eyebrow">SOBRE XTRUDE</p>
 
@@ -647,7 +800,7 @@
     </div>
 
 
-    <div class="about-info">
+    <div class="about-info reveal">
 
         <p class="about-main-text">
             XTRUDE nace con el objetivo de convertir ideas,
@@ -688,7 +841,7 @@
 
         <section id="contacto" class="section contact">
 
-    <div class="contact-box">
+    <div class="contact-box reveal">
 
         <p class="eyebrow">¿TIENES UN PROYECTO?</p>
 
