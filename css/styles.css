@@ -592,21 +592,51 @@ a {
 
     margin-bottom: 28px;
 
-    border: 1px solid
-        rgba(155, 99, 255, 0.35);
-
+    border: 1px solid rgba(155, 99, 255, 0.35);
     border-radius: 12px;
 
-    color: var(--purple-light);
-
-    font-size: 26px;
-
-    background:
-        rgba(118, 44, 255, 0.06);
+    background: rgba(118, 44, 255, 0.06);
 
     transition:
         background 0.3s ease,
-        box-shadow 0.3s ease;
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+.service-icon svg {
+    width: 28px;
+    height: 28px;
+
+    fill: none;
+
+    stroke: var(--purple-light);
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
+}
+.service-card:hover .service-icon {
+    background: rgba(118, 44, 255, 0.14);
+
+    box-shadow:
+        0 0 35px
+        rgba(118, 44, 255, 0.18);
+
+    transform: translateY(-2px);
+}
+
+.service-card:hover .service-icon svg {
+    transform: scale(1.08);
+
+    filter:
+        drop-shadow(
+            0 0 6px
+            rgba(155, 99, 255, 0.55)
+        );
 }
 
 .service-card:hover .service-icon {
@@ -753,19 +783,65 @@ a {
 
     letter-spacing: 3px;
 }
+.material-icon {
+    width: 46px;
+    height: 46px;
 
-.material-dot {
-    width: 9px;
-    height: 9px;
+    display: grid;
+    place-items: center;
 
-    border-radius: 50%;
+    border-radius: 12px;
 
-    background: var(--purple-light);
+    border:
+        1px solid
+        rgba(155, 99, 255, 0.30);
+
+    background:
+        rgba(118, 44, 255, 0.06);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+.material-icon svg {
+    width: 25px;
+    height: 25px;
+
+    fill: none;
+
+    stroke: var(--purple-light);
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
+}
+.material-card:hover .material-icon {
+    transform: translateY(-2px);
+
+    background:
+        rgba(118, 44, 255, 0.14);
 
     box-shadow:
-        0 0 15px
-        rgba(155, 99, 255, 0.7);
+        0 0 30px
+        rgba(118, 44, 255, 0.16);
 }
+
+.material-card:hover .material-icon svg {
+    transform: scale(1.08);
+
+    filter:
+        drop-shadow(
+            0 0 6px
+            rgba(155, 99, 255, 0.50)
+        );
+}
+
 
 .material-card h3 {
     font-size: 28px;
@@ -1282,6 +1358,33 @@ a {
         transform 0.3s ease,
         box-shadow 0.3s ease;
 }
+.process-icon svg {
+    width: 27px;
+    height: 27px;
+
+    fill: none;
+
+    stroke: var(--purple-light);
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
+}
+.process-step:hover .process-icon svg {
+    transform: scale(1.08);
+
+    filter:
+        drop-shadow(
+            0 0 6px
+            rgba(155, 99, 255, 0.55)
+        );
+}
+
 .process-step:hover .process-icon {
     transform: translateY(-4px);
 
@@ -1556,6 +1659,83 @@ a {
 .project-card:hover .project-image img {
     transform: scale(1.04);
 }
+.menu-toggle.active span:first-child {
+    top: 20px;
+    transform: rotate(45deg);
+}
+
+.menu-toggle.active span:last-child {
+    top: 20px;
+    transform: rotate(-45deg);
+}
+.menu-toggle {
+    display: none;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    position: relative;
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    position: absolute;
+
+    left: 11px;
+
+    width: 18px;
+    height: 1px;
+
+    background: #ffffff;
+
+    transition:
+        transform 0.3s ease,
+        top 0.3s ease;
+}
+
+.menu-toggle span:first-child {
+    top: 16px;
+}
+
+.menu-toggle span:last-child {
+    top: 24px;
+}
+.service-card:nth-child(2),
+.material-card:nth-child(2),
+.project-card:nth-child(2) {
+    transition-delay: 0.08s;
+}
+
+.service-card:nth-child(3),
+.material-card:nth-child(3),
+.project-card:nth-child(3) {
+    transition-delay: 0.16s;
+}
+
+.service-card:nth-child(4),
+.material-card:nth-child(4),
+.project-card:nth-child(4) {
+    transition-delay: 0.24s;
+}
+
+.material-card:nth-child(5) {
+    transition-delay: 0.08s;
+}
+
+.material-card:nth-child(6) {
+    transition-delay: 0.16s;
+}
+html {
+    scroll-behavior: smooth;
+}
 @media (max-width: 1000px) {
     .nav {
         display: none;
@@ -1662,10 +1842,6 @@ a {
         width: 110px;
     }
 
-    .header-button {
-    display: none;
-    }
-
     .hero {
     width: min(
         var(--max-width),
@@ -1736,7 +1912,63 @@ a {
     .process {
     padding-top: 90px;
     padding-bottom: 90px;
-}
+    }
+    .menu-toggle {
+    display: block;
+    z-index: 1001;
+    }
+
+    .header > .header-button {
+        display: none;
+    }
+
+    .nav {
+        position: fixed;
+
+        top: 0;
+        right: -100%;
+
+        width: min(320px, 85vw);
+        height: 100vh;
+
+        padding: 110px 30px 40px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 0;
+
+        background: rgba(8, 8, 13, 0.97);
+
+        border-left:
+            1px solid
+            rgba(155, 99, 255, 0.18);
+
+        backdrop-filter: blur(20px);
+
+        transition: right 0.35s ease;
+
+        z-index: 1000;
+    }
+
+    .nav.active {
+        right: 0;
+    }
+
+    .nav a {
+        width: 100%;
+
+        padding: 18px 0;
+
+        border-bottom:
+            1px solid
+            rgba(255, 255, 255, 0.07);
+
+        color: #ffffff;
+
+        font-size: 17px;
+    }
 
 .process-heading {
     margin-bottom: 55px;
@@ -1820,4 +2052,31 @@ a {
 
     align-items: flex-start;
 }
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
 }
