@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Componentes electrónicos en Morelia: resistencias, capacitores, transistores, diodos, LEDs, compuertas lógicas, protoboards y cables. Haz tu pedido por WhatsApp.">
+    <meta name="theme-color" content="#07070b">
+    <title>Componentes electrónicos en Morelia | XTRUDE</title>
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <link rel="stylesheet" href="componentes.css?v=2">
+</head>
+<body>
+    <header class="barra">
+        <a href="../index.html"><img src="../tarjeta/img/logo.webp" alt="XTRUDE, ir al inicio" width="480" height="118"></a>
+        <a class="volver" href="../index.html">Volver a la página</a>
+    </header>
+    <main>
+        <h1>Componentes electrónicos</h1>
+        <p class="intro">Toca lo que necesitas para agregarlo a tu lista y mándala por WhatsApp. Precios en pesos. Las promos se aplican solas.</p>
+        <div class="busqueda">
+            <input type="search" id="buscar" placeholder="Busca 10k, 2N2222, AND…" aria-label="Buscar componente" autocomplete="off">
+        </div>
+        <nav id="indice" aria-label="Categorías"></nav>
+        <div id="catalogo"></div>
+        <p id="vacio" hidden></p>
+        <noscript>Para ver el catálogo activa JavaScript, o escríbenos por WhatsApp al 56 6132 7861.</noscript>
+    </main>
+    <button id="ver-lista" class="flotante" hidden></button>
+    <dialog id="lista" aria-labelledby="lista-titulo">
+        <header>
+            <h2 id="lista-titulo">Tu lista</h2>
+            <button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
+        </header>
+        <ul id="renglones"></ul>
+        <p id="ahorro" hidden></p>
+        <p id="total"></p>
+        <p class="nota">Te confirmamos existencia y total por WhatsApp. Los componentes no suman sellos de XTRUDE Rewards.</p>
+        <a id="enviar" class="boton" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <button type="button" id="vaciar" class="enlace">Vaciar lista</button>
+    </dialog>
+    <div id="aviso" role="status"></div>
+    <script src="catalogo.js?v=2"></script>
+    <script src="componentes.js?v=2"></script>
+</body>
+</html>
