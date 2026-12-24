@@ -45,6 +45,12 @@ button { cursor: pointer; }
     display: flex; flex-direction: column; gap: 18px;
 }
 .marca img { display: block; width: 172px; height: auto; margin: 0 auto; }
+.rewards { margin-top: 2px; text-align: center; color: #a94bff; font-size: 14px; font-weight: 700; letter-spacing: 6px; text-indent: 6px; }
+.lema { text-align: center; color: var(--muted); font-size: 14px; }
+.tarjeta .vence { margin-top: 14px; font-size: 14px; color: #dccfff; }
+details ol { margin: 8px 0 0 22px; color: var(--muted); font-size: 15px; }
+details li { margin-bottom: 6px; padding-left: 4px; }
+.campo small { display: block; margin-top: 6px; color: var(--muted); font-size: 14px; }
 .tarjeta { border-radius: 22px; padding: 22px 20px 26px; background: #3d10b8; }
 .tarjeta.con-premio { background: #5a18f0; }
 .titular { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; overflow-wrap: anywhere; }

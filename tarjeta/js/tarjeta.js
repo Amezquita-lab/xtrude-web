@@ -20,13 +20,13 @@ function s(etiqueta, atributos, texto) {
 
 // El filamento del logo: cada compra extruye un tramo; al final de cada línea hay un premio.
 function dibujarFilamento(avance, reglas) {
-    const cada = reglas.comprasPorPremio, lineas = reglas.premios.length;
+    const cada = reglas.sellosPorPremio, lineas = reglas.premios.length;
     const x0 = 34, x1 = 306, alto = 84, y0 = 62, radio = alto / 2;
     const paso = (x1 - x0) / (cada - 1);
     const h = y0 + alto * (lineas - 1) + 34;
     const svg = s("svg", {
         viewBox: `0 0 340 ${h}`, class: "filamento", role: "img",
-        "aria-label": `${avance.enTarjeta} de ${cada * lineas} compras en esta tarjeta`
+        "aria-label": `${avance.sellos} de ${cada * lineas} sellos en esta tarjeta`
     });
 
     let camino = `M${x0} ${y0}`;
@@ -37,7 +37,7 @@ function dibujarFilamento(avance, reglas) {
     }
     svg.append(s("path", { d: camino, class: "guia" }));
 
-    const recta = x1 - x0, curva = Math.PI * radio, n = avance.enTarjeta;
+    const recta = x1 - x0, curva = Math.PI * radio, n = avance.sellos;
     const lineaActual = n ? Math.floor((n - 1) / cada) : 0;
     const enLinea = n ? (n - 1) % cada : 0;
     const largo = n ? lineaActual * (recta + curva) + enLinea * paso : 0;
@@ -79,16 +79,28 @@ function boton(texto, mensaje) {
 }
 
 const cabecera = () => el("header", { className: "marca" },
-    el("img", { src: "img/logo.webp", alt: "XTRUDE", width: 480, height: 118 }));
+    el("img", { src: "img/logo.webp", alt: "XTRUDE", width: 480, height: 118 }),
+    el("p", { className: "rewards" }, "REWARDS"),
+    el("p", { className: "lema" }, "Imprime. Acumula. Gana."));
 
 function mostrar(d) {
-    const a = d.avance, premio = a.disponibles[0];
-    const titulo = premio ? `Tienes ${premio.texto} de descuento` : `Te ${a.faltan === 1 ? "falta" : "faltan"} ${compras(a.faltan)}`;
+    const a = d.avance, premio = a.premio, min = pesos(d.reglas.compraMinima);
+    const cada = d.reglas.sellosPorPremio;
+    const titulo = premio ? `Tu siguiente compra lleva ${premio.texto} de descuento` : `Te ${a.faltan === 1 ? "falta 1 sello" : `faltan ${a.faltan} sellos`}`;
     const detalle = premio
-        ? (a.disponibles.length > 1
-            ? `También tienes guardado: ${a.disponibles.slice(1).map((p) => p.texto).join(" y ")}. Se usa uno por compra.`
-            : `Úsalo en tu próxima impresión 3D de ${pesos(d.reglas.compraMinima)} o más.`)
-        : `y la siguiente lleva ${a.siguiente} de descuento en impresión 3D.`;
+        ? `Válido en tu siguiente impresión 3D de ${min} o más.`
+        : `para ganar ${a.siguiente} de descuento en la siguiente compra.`;
+    const vence = a.vence ? new Date(a.vence).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }) : "";
+    const terminos = [
+        `Se otorga 1 sello por cada compra mínima de ${min} MXN.`,
+        "Máximo 1 sello por pedido.",
+        ...d.reglas.premios.map((p, i) => `${(i + 1) * cada} sellos: ${p.tipo === "monto" ? `hasta ${p.texto} MXN` : p.texto} de descuento en la siguiente compra de ${min} o más.`),
+        "Si el pedido supera el valor del beneficio, el cliente cubre la diferencia.",
+        "Los beneficios no son canjeables por efectivo ni generan saldo a favor.",
+        "No acumulable con otras promociones.",
+        "Solo aplica en impresión 3D. No aplica en diseño/modelado 3D, envíos, urgencias ni materiales especiales.",
+        `Tarjeta válida por ${d.reglas.mesesVigencia} meses a partir del primer sello.`
+    ];
 
     app.replaceChildren(...[
         MODO_PRUEBA && el("p", { className: "aviso-prueba" }, "Modo de prueba: esta tarjeta es de un cliente inventado"),
@@ -100,7 +112,8 @@ function mostrar(d) {
             dibujarFilamento(a, d.reglas),
             el("div", { className: "estado" },
                 el("h1", {}, titulo),
-                el("p", {}, detalle))),
+                el("p", {}, detalle),
+                vence && el("p", { className: "vence" }, `Tarjeta válida hasta el ${vence}`))),
         boton(premio ? "Usar mi descuento" : "Pedir una impresión",
             premio ? `Hola, soy ${d.nombre} (tarjeta ${d.folio}). Quiero usar mi descuento de ${premio.texto} en una impresión 3D.`
                 : `Hola, soy ${d.nombre} (tarjeta ${d.folio}). Quiero pedir una impresión 3D.`),
@@ -109,22 +122,21 @@ function mostrar(d) {
             el("p", {}, "iPhone: abre esta página en Safari, toca Compartir y luego Agregar a inicio."),
             el("p", {}, "Android: en Chrome, toca los tres puntos y luego Agregar a la pantalla principal.")),
         el("details", {},
-            el("summary", {}, "Cómo funciona"),
-            el("p", {}, `Cada compra de impresión 3D suma. ${d.reglas.premios.map((p, i) => `Tu compra ${(i + 1) * d.reglas.comprasPorPremio} lleva ${p.texto} de descuento`).join(". ")}. Después la tarjeta vuelve a empezar.`),
-            el("p", {}, `Los descuentos aplican solo en impresión 3D, con compra mínima de ${pesos(d.reglas.compraMinima)}, uno por compra. Si esa compra es menor, tu descuento queda guardado para otra.`))
+            el("summary", {}, "Términos y condiciones"),
+            el("ol", {}, ...terminos.map((t) => el("li", {}, t))))
     ].filter(Boolean));
 }
 
 function mostrarVacio(titulo, texto) {
     app.replaceChildren(cabecera(),
         el("section", { className: "tarjeta vacia" }, el("h1", {}, titulo), el("p", {}, texto)),
-        boton("Pedir mi tarjeta por WhatsApp", "Hola, quiero mi tarjeta de cliente XTRUDE."));
+        boton("Pedir mi tarjeta por WhatsApp", "Hola, quiero mi tarjeta XTRUDE Rewards."));
 }
 
 async function abrir() {
     const codigo = leerCodigo();
     if (!codigo) {
-        mostrarVacio("Aquí vive tu tarjeta XTRUDE", "Te la mandamos por WhatsApp con tu primera impresión 3D.");
+        mostrarVacio("Aquí vive tu tarjeta XTRUDE", "Te la mandamos por WhatsApp con tu primera impresión 3D de $250 o más.");
         return;
     }
     try {
