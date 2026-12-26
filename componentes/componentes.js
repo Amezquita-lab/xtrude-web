@@ -172,3 +172,7 @@ $("vaciar").addEventListener("click", () => { lista = {}; guardar(); });
 
 function avisar(texto) { $("aviso").textContent = texto; }
 pintarCantidades();
+
+// Las categorías se crean aquí, así que el salto a una (#cables, #diodos…) se hace al terminar.
+const destino = location.hash && document.getElementById(location.hash.slice(1));
+if (destino) destino.scrollIntoView({ behavior: "instant" });
