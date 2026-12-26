@@ -123,7 +123,9 @@ function mostrar(d) {
             el("p", {}, "Android: en Chrome, toca los tres puntos y luego Agregar a la pantalla principal.")),
         el("details", {},
             el("summary", {}, "Términos y condiciones"),
-            el("ol", {}, ...terminos.map((t) => el("li", {}, t))))
+            el("ol", {}, ...terminos.map((t) => el("li", {}, t)))),
+        el("p", { className: "privacidad" }, "Angel Bryan Reyes Amezquita (XTRUDE) guarda tu nombre, WhatsApp y compras para llevar tu tarjeta y atenderte. Si no quieres promociones, escríbenos BAJA. ",
+            el("a", { href: "../privacidad.html" }, "Aviso de privacidad"))
     ].filter(Boolean));
 }
 

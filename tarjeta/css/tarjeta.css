@@ -130,3 +130,5 @@ legend { font-size: 15px; font-weight: 500; }
 .peligro { color: #ff9b9b; }
 
 @media (prefers-reduced-motion: reduce) { .extruido { animation: none; } }
+.privacidad { color: var(--muted); font-size: 14px; }
+.privacidad a { color: #b893ff; }

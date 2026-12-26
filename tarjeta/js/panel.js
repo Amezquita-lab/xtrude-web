@@ -147,14 +147,15 @@ function abrirAlta() {
     nombre.focus();
 }
 
+const avisoPrivacidad = `Guardamos tu nombre, WhatsApp y compras para llevar tu tarjeta. Aviso de privacidad: ${new URL("../privacidad.html", location.href).href}`;
 const faltanSellos = (a) => a.faltan === 1 ? "Te falta 1 sello" : `Te faltan ${a.faltan} sellos`;
 
 function mensajeAvance(c) {
     const a = c.avance, link = enlaceTarjeta(c);
     const hola = `¡Hola ${primerNombre(c)}!`;
-    if (a.premio) return `${hola} Gracias por comprar en XTRUDE. Tu siguiente impresión 3D de ${pesos(reglas.compraMinima)} o más lleva ${a.premio.texto} de descuento. Tu tarjeta: ${link}`;
-    if (!a.compras) return `${hola} Esta es tu tarjeta XTRUDE Rewards. Ganas un sello por cada impresión 3D de ${pesos(reglas.compraMinima)} o más, y con ${reglas.sellosPorPremio} sellos tienes ${a.siguiente} de descuento en la siguiente: ${link}`;
-    return `${hola} Gracias por comprar en XTRUDE. ${faltanSellos(a)} para ganar ${a.siguiente} de descuento. Tu tarjeta: ${link}`;
+    if (a.premio) return `${hola} Gracias por comprar en XTRUDE. Tu siguiente impresión 3D de ${pesos(reglas.compraMinima)} o más lleva ${a.premio.texto} de descuento. Tu tarjeta: ${link}\n\n${avisoPrivacidad}`;
+    if (!a.compras) return `${hola} Esta es tu tarjeta XTRUDE Rewards. Ganas un sello por cada impresión 3D de ${pesos(reglas.compraMinima)} o más, y con ${reglas.sellosPorPremio} sellos tienes ${a.siguiente} de descuento en la siguiente: ${link}\n\n${avisoPrivacidad}`;
+    return `${hola} Gracias por comprar en XTRUDE. ${faltanSellos(a)} para ganar ${a.siguiente} de descuento. Tu tarjeta: ${link}\n\n${avisoPrivacidad}`;
 }
 
 function abrirCliente(c, aviso) {
@@ -190,7 +191,7 @@ function abrirCliente(c, aviso) {
         aviso && el("p", { className: "exito", role: "status" }, aviso),
         el("div", { className: "acciones" },
             el("a", { className: "boton claro", href: whats(c, inactivo && !aviso
-                ? `¡Hola ${primerNombre(c)}! ¿Cómo quedó tu última impresión? Si traes otra pieza en mente, ${a.premio ? `tu siguiente compra de ${pesos(reglas.compraMinima)} o más lleva ${a.premio.texto} de descuento` : `${faltanSellos(a).toLowerCase()} para ganar ${a.siguiente} de descuento`}. Tu tarjeta: ${enlaceTarjeta(c)}`
+                ? `¡Hola ${primerNombre(c)}! ¿Cómo quedó tu última impresión? Si traes otra pieza en mente, ${a.premio ? `tu siguiente compra de ${pesos(reglas.compraMinima)} o más lleva ${a.premio.texto} de descuento` : `${faltanSellos(a).toLowerCase()} para ganar ${a.siguiente} de descuento`}. Tu tarjeta: ${enlaceTarjeta(c)}\n\nSi ya no quieres recibir estos mensajes, responde BAJA.`
                 : mensajeAvance(c)), target: "_blank", rel: "noopener" }, inactivo && !aviso ? "Escribirle para que regrese" : "Enviar tarjeta por WhatsApp"),
             el("a", { className: "enlace", href: enlaceTarjeta(c), target: "_blank", rel: "noopener" }, "Ver su tarjeta")),
         el("h3", {}, "Registrar compra"),

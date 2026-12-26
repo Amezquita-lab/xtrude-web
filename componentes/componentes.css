@@ -72,3 +72,4 @@ dialog header { display: flex; align-items: center; justify-content: space-betwe
 .nota { margin: 6px 0 16px; color: var(--muted); font-size: 14px; }
 .enlace { display: block; margin: 8px auto 0; padding: 12px; border: 0; background: none; color: #b893ff; text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.legal { padding-top: 34px; font-size: 15px; }
