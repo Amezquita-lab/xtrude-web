@@ -68,5 +68,22 @@ if (menuToggle && nav) {
         });
 
     });
+const header = document.querySelector(".header");
 
+if (header) {
+
+    const updateHeader = () => {
+
+        if (window.scrollY > 30) {
+            header.classList.add("scrolled");
+        } else {
+            header.classList.remove("scrolled");
+        }
+
+    };
+
+    updateHeader();
+
+    window.addEventListener("scroll", updateHeader);
+}
 }

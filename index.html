@@ -11,17 +11,17 @@
     <meta property="og:title" content="XTRUDE | Impresión 3D">
     <meta property="og:description" content="Impresión 3D personalizada, prototipado, diseño 3D y piezas funcionales en Morelia, Michoacán.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/hero-centauri.jpg">
-    <link rel="icon" type="image/png" href="./assets/favicon.png">
-    <link rel="shortcut icon" type="image/png" href="./assets/favicon.png">
-    <link rel="stylesheet" href="css/styles.css">
+    <meta property="og:image" content="https://amezquita-lab.github.io/xtrude-web/imagenes/compartir.jpg">
+    <link rel="icon" type="image/png" href="./imagenes/icono.png">
+    <link rel="shortcut icon" type="image/png" href="./imagenes/icono.png">
+    <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
 
     <header class="site-header">
 
     <a href="#inicio" class="brand">
-        <img src="assets/logo-horizontal.png" alt="XTRUDE - Impresión 3D">
+        <img src="imagenes/logo-horizontal.webp" alt="XTRUDE - Impresión 3D">
     </a>
 
     <nav class="nav" aria-label="Navegación principal">
@@ -129,7 +129,7 @@
     <div class="hero-image">
 
         <img
-            src="assets/hero-centauri.jpg"
+            src="imagenes/hero-centauri.webp"
             alt="Pieza fabricándose mediante impresión 3D en XTRUDE"
         >
 
@@ -553,111 +553,88 @@
     </div>
 
 
-    <div class="projects-grid">
-
-        <article class="project-card reveal">
-
-    <div class="project-image">
-
-        <img
-            src="assets/proceso-impresion-01.jpg"
-            alt="Proceso de fabricación mediante impresión 3D en XTRUDE"
-        >
-
-        <div class="project-image-overlay"></div>
-
-        <span class="project-category">
-            FABRICACIÓN
-        </span>
-
+    <div class="trabajos">
+        <button type="button" class="trabajo trabajo-estrella" data-fotos="imagenes/robot-submarino-1.webp">
+            <img src="imagenes/robot-submarino-1.webp" width="1280" height="960" loading="lazy" alt="Robot submarino (ROV) impreso en ABS">
+            <span class="trabajo-datos">
+                <strong>Robot submarino (ROV)</strong>
+                <span class="trabajo-detalle">Nuestro proyecto estrella. Carcasa impresa en ABS gris con tratamiento químico.</span>
+                <span class="trabajo-material">ABS</span>
+            </span>
+        </button>
+        <button type="button" class="trabajo" data-fotos="imagenes/robot-caminante-1.webp">
+            <img src="imagenes/robot-caminante-mini.webp" width="640" height="640" loading="lazy" alt="Robot caminante impreso en ABS">
+            <span class="trabajo-datos">
+                <strong>Robot caminante</strong>
+                <span class="trabajo-detalle">Torso, cabeza, manos y pies</span>
+                <span class="trabajo-material">ABS</span>
+            </span>
+        </button>
+        <button type="button" class="trabajo" data-fotos="imagenes/escudo-1.webp">
+            <img src="imagenes/escudo-mini.webp" width="640" height="640" loading="lazy" alt="Escudo para robot impreso en ABS">
+            <span class="trabajo-datos">
+                <strong>Escudo para robot</strong>
+                <span class="trabajo-detalle">Pieza del robot caminante</span>
+                <span class="trabajo-material">ABS</span>
+            </span>
+        </button>
+        <button type="button" class="trabajo" data-fotos="imagenes/chasis-minisumo-1.webp">
+            <img src="imagenes/chasis-minisumo-mini.webp" width="640" height="640" loading="lazy" alt="Chasis para minisumo impreso en PETG">
+            <span class="trabajo-datos">
+                <strong>Chasis para minisumo</strong>
+                <span class="trabajo-detalle">Robot de competencia</span>
+                <span class="trabajo-material">PETG</span>
+            </span>
+        </button>
+        <button type="button" class="trabajo" data-fotos="imagenes/motor-v8-1.webp imagenes/motor-v8-2.webp">
+            <img src="imagenes/motor-v8-mini.webp" width="640" height="640" loading="lazy" alt="Motor V8 a escala impreso en PETG">
+            <span class="trabajo-datos">
+                <strong>Motor V8 a escala</strong>
+                <span class="trabajo-detalle">Modelo con cilindros en V</span>
+                <span class="trabajo-material">PETG · 2 fotos</span>
+            </span>
+        </button>
+        <button type="button" class="trabajo" data-fotos="imagenes/castillo-1.webp imagenes/castillo-2.webp">
+            <img src="imagenes/castillo-mini.webp" width="640" height="640" loading="lazy" alt="Castillo a escala impreso en PLA">
+            <span class="trabajo-datos">
+                <strong>Castillo a escala</strong>
+                <span class="trabajo-detalle">Maqueta con detalle fino</span>
+                <span class="trabajo-material">PLA · 2 fotos</span>
+            </span>
+        </button>
+        <button type="button" class="trabajo" data-fotos="imagenes/botas-1.webp imagenes/botas-2.webp">
+            <img src="imagenes/botas-mini.webp" width="640" height="640" loading="lazy" alt="Botas para muñeca impreso en TPU">
+            <span class="trabajo-datos">
+                <strong>Botas para muñeca</strong>
+                <span class="trabajo-detalle">Calzado flexible en miniatura</span>
+                <span class="trabajo-material">TPU · 2 fotos</span>
+            </span>
+        </button>
+        <button type="button" class="trabajo" data-fotos="imagenes/antifaz-1.webp imagenes/antifaz-2.webp">
+            <img src="imagenes/antifaz-mini.webp" width="640" height="640" loading="lazy" alt="Antifaces impreso en PLA">
+            <span class="trabajo-datos">
+                <strong>Antifaces</strong>
+                <span class="trabajo-detalle">Para disfraz, en el color que elijas</span>
+                <span class="trabajo-material">PLA · 2 fotos</span>
+            </span>
+        </button>
+        <button type="button" class="trabajo" data-fotos="imagenes/llavero-1.webp">
+            <img src="imagenes/llavero-mini.webp" width="640" height="640" loading="lazy" alt="Dije o llavero impreso en PLA">
+            <span class="trabajo-datos">
+                <strong>Dije o llavero</strong>
+                <span class="trabajo-detalle">Hecho sobre un diseño personalizado</span>
+                <span class="trabajo-material">PLA</span>
+            </span>
+        </button>
     </div>
 
-
-    <div class="project-info">
-
-        <div>
-            <h3>Proceso de impresión 3D</h3>
-
-            <p>
-                Fabricación de piezas mediante tecnología FDM
-            </p>
-        </div>
-
-        <span class="project-material">
-            XTRUDE
-        </span>
-
-    </div>
-
-</article>
-
-
-        <article class="project-card reveal">
-
-            <div class="project-image">
-                <span>PRÓXIMAMENTE</span>
-            </div>
-
-            <div class="project-info">
-
-                <div>
-                    <h3>Prototipo funcional</h3>
-                    <p>Desarrollo de producto</p>
-                </div>
-
-                <span class="project-material">
-                    PLA
-                </span>
-
-            </div>
-
-        </article>
-
-
-        <article class="project-card reveal">
-
-            <div class="project-image">
-                <span>PRÓXIMAMENTE</span>
-            </div>
-
-            <div class="project-info">
-
-                <div>
-                    <h3>Componente mecánico</h3>
-                    <p>Pieza de alta rigidez</p>
-                </div>
-
-                <span class="project-material">
-                    CF
-                </span>
-
-            </div>
-
-        </article>
-
-
-        <article class="project-card reveal">
-
-            <div class="project-image">
-                <span>PRÓXIMAMENTE</span>
-            </div>
-
-            <div class="project-info">
-
-                <div>
-                    <h3>Pieza flexible</h3>
-                    <p>Protección y amortiguación</p>
-                </div>
-
-                <span class="project-material">
-                    TPU
-                </span>
-
-            </div>
-
-        </article>
-
-    </div>
+    <dialog id="visor" aria-labelledby="visor-titulo">
+        <button type="button" class="visor-cerrar" aria-label="Cerrar">×</button>
+        <div class="visor-fotos"></div>
+        <h3 id="visor-titulo"></h3>
+        <p class="visor-detalle"></p>
+        <a class="btn btn-primary" target="_blank" rel="noopener">Quiero algo así</a>
+    </dialog>
 
 </section>
 
@@ -861,6 +838,58 @@
 
 </section>
 
+        <section id="rewards" class="section rewards">
+            <div class="rewards-texto">
+                <p class="eyebrow">XTRUDE REWARDS</p>
+                <h2>
+                    Imprime. Acumula.
+                    <br>
+                    <span>Gana.</span>
+                </h2>
+                <p>
+                    Ganas un sello por cada compra de impresión 3D de $250 o más, y con ellos vas ganando descuentos.
+                    Tu tarjeta vive en tu teléfono, sin descargar nada.
+                </p>
+                <ul class="rewards-premios">
+                    <li><strong>5%</strong><span>en tu siguiente compra, con 5 sellos</span></li>
+                    <li><strong>10%</strong><span>en tu siguiente compra, con 10 sellos</span></li>
+                    <li><strong>$200</strong><span>en tu siguiente compra, con 15 sellos</span></li>
+                </ul>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="https://wa.me/525661327861?text=Hola%2C%20quiero%20mi%20tarjeta%20XTRUDE%20Rewards." target="_blank" rel="noopener">Pedir mi tarjeta</a>
+                    <a class="btn btn-outline" href="tarjeta/index.html">Ver mi tarjeta</a>
+                </div>
+                <details class="rewards-terminos">
+                    <summary>Términos y condiciones</summary>
+                    <ol>
+                        <li>Se otorga 1 sello por cada compra mínima de $250 MXN.</li>
+                        <li>Máximo 1 sello por pedido.</li>
+                        <li>5 sellos: 5% de descuento en la siguiente compra de $250 o más.</li>
+                        <li>10 sellos: 10% de descuento en la siguiente compra de $250 o más.</li>
+                        <li>15 sellos: hasta $200 MXN de descuento en la siguiente compra de $250 o más.</li>
+                        <li>Si el pedido supera el valor del beneficio, el cliente cubre la diferencia.</li>
+                        <li>Los beneficios no son canjeables por efectivo ni generan saldo a favor.</li>
+                        <li>No acumulable con otras promociones.</li>
+                        <li>Solo aplica en impresión 3D. No aplica en componentes electrónicos, diseño/modelado 3D, envíos, urgencias ni materiales especiales.</li>
+                        <li>Tarjeta válida por 12 meses a partir del primer sello.</li>
+                    </ol>
+                </details>
+            </div>
+            <div class="rewards-tarjeta" aria-hidden="true">
+                <div><span>Tu nombre</span><span>XTRUDE Rewards</span></div>
+                <svg viewBox="0 0 340 240">
+                    <path d="M34 50 L306 50 A40 40 0 0 1 306 130 L34 130 A40 40 0 0 0 34 210 L306 210" class="r-guia"/>
+                    <path d="M34 50 L306 50" class="r-lleno"/>
+                    <circle cx="34" cy="50" r="5" class="r-hecho"/><circle cx="102" cy="50" r="5" class="r-hecho"/><circle cx="170" cy="50" r="5" class="r-hecho"/><circle cx="238" cy="50" r="5" class="r-hecho"/><circle cx="306" cy="130" r="6" class="r-punto"/><circle cx="238" cy="130" r="6" class="r-punto"/><circle cx="170" cy="130" r="6" class="r-punto"/><circle cx="102" cy="130" r="6" class="r-punto"/><circle cx="34" cy="210" r="6" class="r-punto"/><circle cx="102" cy="210" r="6" class="r-punto"/><circle cx="170" cy="210" r="6" class="r-punto"/><circle cx="238" cy="210" r="6" class="r-punto"/>
+                    <circle cx="306" cy="50" r="23" class="r-premio r-ganado"/><text x="306" y="55" class="r-ganado">5%</text>
+                    <circle cx="34" cy="130" r="23" class="r-premio"/><text x="34" y="135">10%</text>
+                    <circle cx="306" cy="210" r="23" class="r-premio"/><text x="306" y="215">$200</text>
+                    <path d="M297 1h18v13h-18z M300 14h12l-6 9z" class="r-boquilla"/>
+                </svg>
+                <strong>Tu siguiente compra lleva 5% de descuento</strong>
+            </div>
+        </section>
+
         <section id="contacto" class="section contact">
 
     <div class="contact-box reveal">
@@ -933,6 +962,7 @@
         <a href="#componentes">Componentes</a>
             <a href="#proyectos">Proyectos</a>
             <a href="#sobre-xtrude">Sobre XTRUDE</a>
+            <a href="#rewards">Rewards</a>
             <a href="#contacto">Contacto</a>
         </div>
 
@@ -954,6 +984,7 @@
 </footer>
 
     <script src="js/script.js"></script>
+    <script src="js/proyectos.js"></script>
 
 <a
     class="whatsapp-float"
