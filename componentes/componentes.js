@@ -36,7 +36,16 @@ function poner(clave, cantidad) {
 }
 
 /* ---------- Catálogo ---------- */
-const secciones = CATALOGO.map((cat) => {
+// Las categorías conservan su nombre corto para que la portada pueda enlazarlas.
+const ANCLAS = { "Diodos y LEDs": "diodos", "Circuitos integrados": "integrados", "Protoboards y cables": "cables" };
+const ancla = (nombre) => ANCLAS[nombre] || normal(nombre).replace(/[^a-z0-9]+/g, "-");
+let secciones = [];
+
+function pintarCatalogo(catalogo) {
+productos.clear();
+$("catalogo").replaceChildren();
+$("indice").replaceChildren();
+secciones = catalogo.map((cat) => {
     const grupos = cat.grupos.map((g) => {
         const botones = g.items.map((item) => {
             const nombre = item.nombre || item, precio = item.nombre ? item.precio : g.precio;
@@ -59,13 +68,19 @@ const secciones = CATALOGO.map((cat) => {
             : el("div", { className: "grupo" }, el("div", { className: "titulo" }, g.nombre ? el("h3", {}, g.nombre) : el("span"), precio), promo, piezas);
         return { nodo, botones, plegado: Boolean(g.plegado) };
     });
-    const nodo = el("section", { id: cat.id }, el("h2", {}, cat.nombre), ...grupos.map((g) => g.nodo));
+    const id = ancla(cat.nombre);
+    const nodo = el("section", { id }, el("h2", {}, cat.nombre), ...grupos.map((g) => g.nodo));
     $("catalogo").append(nodo);
-    $("indice").append(el("a", { href: "#" + cat.id }, cat.nombre));
+    $("indice").append(el("a", { href: "#" + id }, cat.nombre));
     return { nodo, grupos };
 });
+filtrar();
+pintarCantidades();
+}
 
-$("buscar").addEventListener("input", () => {
+$("buscar").addEventListener("input", filtrar);
+
+function filtrar() {
     const palabras = normal($("buscar").value).split(" ").filter(Boolean);
     let total = 0;
     for (const s of secciones) {
@@ -92,7 +107,7 @@ $("buscar").addEventListener("input", () => {
             href: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hola, busco este componente: ${q}. ¿Lo pueden conseguir?`)}`, target: "_blank", rel: "noopener"
         }, "Pregúntanos por WhatsApp"));
     }
-});
+}
 
 /* ---------- Ventana de la lista ---------- */
 const enLista = () => Object.entries(lista).filter(([k]) => productos.has(k) && !productos.get(k).agotado).map(([k, n]) => ({ ...productos.get(k), n }));
@@ -171,8 +186,29 @@ $("lista").addEventListener("click", (e) => { if (e.target === $("lista")) $("li
 $("vaciar").addEventListener("click", () => { lista = {}; guardar(); });
 
 function avisar(texto) { $("aviso").textContent = texto; }
-pintarCantidades();
 
-// Las categorías se crean aquí, así que el salto a una (#cables, #diodos…) se hace al terminar.
-const destino = location.hash && document.getElementById(location.hash.slice(1));
-if (destino) destino.scrollIntoView({ behavior: "instant" });
+function irADestino() {
+    const destino = location.hash && document.getElementById(location.hash.slice(1));
+    if (destino) destino.scrollIntoView({ behavior: "instant" });
+}
+
+// Primero la última lista guardada, para que abra al instante; luego la del inventario.
+pintarCatalogo(CATALOGO);
+irADestino();
+
+async function actualizar() {
+    if (!INVENTARIO) return;
+    try {
+        const r = await (await fetch(INVENTARIO)).json();
+        if (!r.ok || !r.catalogo.length) return;
+        const abiertos = [...document.querySelectorAll("details[open] summary")].map((s) => s.textContent);
+        const y = scrollY;
+        pintarCatalogo(r.catalogo);
+        document.querySelectorAll("details").forEach((d) => {
+            if (abiertos.includes(d.querySelector("summary").textContent)) d.open = true;
+        });
+        if ($("lista").open) pintarRenglones();
+        scrollTo({ top: y, behavior: "instant" });
+    } catch (e) { /* sin conexión con el inventario: se queda la lista guardada */ }
+}
+actualizar();
